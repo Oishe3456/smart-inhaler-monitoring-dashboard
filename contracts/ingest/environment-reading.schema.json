@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "Metric": {
+      "enum": [
+        "TEMPERATURE",
+        "HUMIDITY",
+        "PM25",
+        "PM10",
+        "NO2",
+        "SO2",
+        "CO",
+        "AQI"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "version"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "metric": {
+      "$ref": "#/$defs/Metric"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "session_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceRef"
+    },
+    "measured_at": {
+      "format": "date-time",
+      "title": "Measured At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "metric",
+    "value",
+    "unit",
+    "session_id",
+    "source",
+    "measured_at"
+  ],
+  "title": "EnvironmentReadingIn",
+  "type": "object"
+}

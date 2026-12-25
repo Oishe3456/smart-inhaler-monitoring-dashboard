@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Demo placeholder. No camera is connected.">
+  <rect width="1280" height="720" fill="#dfe5ea"/>
+  <ellipse cx="627" cy="259" rx="205" ry="180" fill="#c5ced6"/>
+  <path d="M330 720c0-150 130-230 297-230s297 80 297 230z" fill="#c5ced6"/>
+  <rect y="648" width="1280" height="72" fill="#33414d"/>
+  <text x="640" y="694" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#ffffff">Demo placeholder. No camera is connected.</text>
+</svg>

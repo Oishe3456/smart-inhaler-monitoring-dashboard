@@ -1,0 +1,19 @@
+# Only listed files reach the image builds, so no .env file can end up in an image.
+*
+
+!apps/api/requirements.lock
+!apps/api/alembic.ini
+!apps/api/app
+!apps/api/migrations
+!apps/web
+
+apps/web/.next
+apps/web/node_modules
+apps/web/test
+apps/web/vitest.config.mts
+**/*.test.ts
+**/*.test.tsx
+**/.env
+**/.env.*
+**/__pycache__
+**/*.tsbuildinfo

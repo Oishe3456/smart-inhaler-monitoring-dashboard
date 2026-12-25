@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "ExplanationKind": {
+      "enum": [
+        "ILLUSTRATIVE",
+        "SHAP"
+      ],
+      "title": "ExplanationKind",
+      "type": "string"
+    },
+    "FactorDirection": {
+      "enum": [
+        "INCREASES",
+        "DECREASES"
+      ],
+      "title": "FactorDirection",
+      "type": "string"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "Prediction": {
+      "enum": [
+        "LOW_RISK",
+        "MEDIUM_RISK",
+        "HIGH_RISK"
+      ],
+      "title": "Prediction",
+      "type": "string"
+    },
+    "RiskFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Feature",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Impact",
+          "type": "string"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FactorDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "shap_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shap Value"
+        }
+      },
+      "required": [
+        "feature",
+        "impact"
+      ],
+      "title": "RiskFactor",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "version"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "prediction": {
+      "$ref": "#/$defs/Prediction"
+    },
+    "risk_score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Score"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelInfo"
+    },
+    "explanation_kind": {
+      "$ref": "#/$defs/ExplanationKind"
+    },
+    "top_factors": {
+      "items": {
+        "$ref": "#/$defs/RiskFactor"
+      },
+      "maxItems": 3,
+      "title": "Top Factors",
+      "type": "array"
+    },
+    "session_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceRef"
+    },
+    "measured_at": {
+      "format": "date-time",
+      "title": "Measured At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "risk_level",
+    "prediction",
+    "confidence",
+    "model",
+    "explanation_kind",
+    "top_factors",
+    "session_id",
+    "source",
+    "measured_at"
+  ],
+  "title": "RiskPredictionIn",
+  "type": "object"
+}

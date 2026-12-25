@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "AirflowRating": {
+      "enum": [
+        "GOOD",
+        "MODERATE",
+        "POOR"
+      ],
+      "title": "AirflowRating",
+      "type": "string"
+    },
+    "FlowSample": {
+      "additionalProperties": false,
+      "properties": {
+        "t_s": {
+          "minimum": 0,
+          "title": "T S",
+          "type": "number"
+        },
+        "flow_l_s": {
+          "minimum": 0,
+          "title": "Flow L S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "t_s",
+        "flow_l_s"
+      ],
+      "title": "FlowSample",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "version"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "peak_flow_l_s": {
+      "minimum": 0,
+      "title": "Peak Flow L S",
+      "type": "number"
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "inhaled_volume_l": {
+      "minimum": 0,
+      "title": "Inhaled Volume L",
+      "type": "number"
+    },
+    "samples": {
+      "items": {
+        "$ref": "#/$defs/FlowSample"
+      },
+      "maxItems": 10000,
+      "title": "Samples",
+      "type": "array"
+    },
+    "rating": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AirflowRating"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "classification_method": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Classification Method"
+    },
+    "classification_version": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Classification Version"
+    },
+    "session_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceRef"
+    },
+    "measured_at": {
+      "format": "date-time",
+      "title": "Measured At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "peak_flow_l_s",
+    "duration_s",
+    "inhaled_volume_l",
+    "samples",
+    "session_id",
+    "source",
+    "measured_at"
+  ],
+  "title": "AirflowReadingIn",
+  "type": "object"
+}
